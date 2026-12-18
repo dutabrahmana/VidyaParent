@@ -62,5 +62,10 @@ class DatabaseSeeder extends Seeder
                 'catatan'       => 'Dummy data anak usia prasekolah untuk demo screening PPSC.',
             ]
         );
+        $this->call(UsersTableSeeder::class);
+        $this->call(AnakTableSeeder::class);
+        $this->call(MateriTableSeeder::class);
+        $this->call(QuizTableSeeder::class);
+        $this->call(ParentingMissionTableSeeder::class);
     }
 }
