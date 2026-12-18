@@ -16,7 +16,7 @@ const JALUR_LABELS = {
  */
 export async function getLearningPath() {
   const { data } = await api.get('/materi', {
-    params: { recommended_only: true },
+    // params: { recommended_only: true },
   })
   const list = data.data || []
   const kategori = data.rekomendasi_aktif || 'umum'
