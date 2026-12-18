@@ -32,7 +32,13 @@ class QuizController extends Controller
                 'pilihan_d',
                 'urutan',
             ]); 
-        }])->where('id_materi', $idMateri)->firstOrFail();
+        }])->where('id_materi', $idMateri)->first();
+
+        if (! $quiz) {
+            return response()->json([
+                'message' => 'Kuis belum tersedia untuk materi ini.',
+            ], 404);
+        }
 
         return response()->json($quiz);
     }
